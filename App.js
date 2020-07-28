@@ -28,6 +28,5 @@ export default function App() {
       />
     );
   }
-  console.log(fontLoaded);
   return <AppNavigator />;
 }
