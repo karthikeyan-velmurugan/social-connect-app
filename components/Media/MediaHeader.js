@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
   menu: {
     color: Colors.white,
     letterSpacing: 0.8,
-    marginVertical: 11,
+    marginVertical: 30,
     marginHorizontal: 12,
     fontFamily: "baloo-bold",
     fontSize: 15,

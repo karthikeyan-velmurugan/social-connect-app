@@ -33,62 +33,6 @@ const defaultNavOptions = {
   headerTintColor: Colors.white,
 };
 
-const HomeStackNavigator = createStackNavigator();
-
-const HomeNavigator = () => {
-  return (
-    <HomeStackNavigator.Navigator screenOptions={defaultNavOptions}>
-      <HomeStackNavigator.Screen
-        name="Home"
-        component={HomeScreen}
-        //options={homeScreenOptions}
-      />
-    </HomeStackNavigator.Navigator>
-  );
-};
-
-const VideoListStackNavigator = createStackNavigator();
-
-const VideoListNavigator = () => {
-  return (
-    <VideoListStackNavigator.Navigator screenOptions={defaultNavOptions}>
-      <VideoListStackNavigator.Screen
-        name="Video"
-        component={VideoListScreen}
-        //options={homeScreenOptions}
-      />
-    </VideoListStackNavigator.Navigator>
-  );
-};
-
-const CaptureStackNavigator = createStackNavigator();
-
-const CaptureNavigator = () => {
-  return (
-    <CaptureStackNavigator.Navigator screenOptions={defaultNavOptions}>
-      <CaptureStackNavigator.Screen
-        name="Capture"
-        component={CaptureScreen}
-        //options={homeScreenOptions}
-      />
-    </CaptureStackNavigator.Navigator>
-  );
-};
-
-const PhotoListStackNavigator = createStackNavigator();
-
-const PhotoListNavigator = () => {
-  return (
-    <PhotoListStackNavigator.Navigator screenOptions={defaultNavOptions}>
-      <PhotoListStackNavigator.Screen
-        name="Photo"
-        component={PhotoListScreen}
-        //options={profileScreenOptions}
-      />
-    </PhotoListStackNavigator.Navigator>
-  );
-};
-
 const ProfileStackNavigator = createStackNavigator();
 
 const ProfileNavigator = () => {
@@ -104,15 +48,16 @@ const ProfileNavigator = () => {
 };
 
 const Tab = createMaterialBottomTabNavigator();
-
+//      style={{ fontFamily: "baloo-bold" }}
 const HelperNavigator = (props) => {
   return (
     <Tab.Navigator
+      style={{ fontFamily: "baloo-bold" }}
       screenOptions={({ route }) => ({
         tabBarIcon: ({ focused, color }) => {
           let iconName;
           let size;
-          size = 28;
+          size = 30;
           //TODO :: focus and not focus icon change
           if (route.name === "Home") {
             iconName = focused ? "ios-home" : "ios-home";
@@ -127,7 +72,14 @@ const HelperNavigator = (props) => {
             iconName = focused ? "ios-contact" : "ios-contact";
           }
 
-          return <Ionicons name={iconName} size={size} color={color} />;
+          return (
+            <Ionicons
+              name={iconName}
+              size={size}
+              color={color}
+              style={styles.icon}
+            />
+          );
         },
       })}
       activeColor={Colors.primary}
@@ -136,15 +88,18 @@ const HelperNavigator = (props) => {
       // labeled={false}
       barStyle={{
         backgroundColor: Colors.black,
+        //backgroundColor: "transparent",
       }}
     >
-      <Tab.Screen name="Home" component={HomeNavigator} />
-      <Tab.Screen name="Video" component={VideoListNavigator} />
-      <Tab.Screen name="Capture" component={CaptureNavigator} />
+      <Tab.Screen name="Home" component={HomeScreen} />
+      <Tab.Screen name="Video" component={VideoListScreen} />
+      <Tab.Screen name="Capture" component={CaptureScreen} />
       <Tab.Screen
         name="Photo"
-        component={PhotoListNavigator}
-        options={{ tabBarBadge: 15 }}
+        component={PhotoListScreen}
+        options={{
+          tabBarBadge: 15,
+        }}
       />
       <Tab.Screen name="Profile" component={ProfileNavigator} />
     </Tab.Navigator>
@@ -184,6 +139,10 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
+  },
+  icon: {
+    width: "100%",
+    paddingBottom: 60,
   },
 });
 

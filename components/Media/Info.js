@@ -27,10 +27,10 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "flex-end",
-    marginTop: 0,
+    //marginTop: 0,
     marginRight: 0,
-    marginBottom: 70,
-    marginLeft: 13,
+    // marginBottom: 0,
+    marginLeft: 10,
     // margin: "0 0 70px 13px",
   },
   user: {
@@ -40,8 +40,8 @@ const styles = StyleSheet.create({
   userName: {
     fontSize: 17,
     color: Colors.white,
-    textShadowColor: Colors.black,
-    textShadowRadius: 5,
+    textShadowColor: Colors.pink,
+    textShadowRadius: 2,
     fontFamily: "baloo-bold",
     fontWeight: "bold",
     letterSpacing: 0.3,
@@ -51,6 +51,7 @@ const styles = StyleSheet.create({
     width: 18,
     height: 18,
     marginTop: 0,
+    marginBottom: 10,
     marginRight: 5,
   },
   description: {
@@ -65,7 +66,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: Colors.white,
     fontFamily: "baloo-bold",
-    marginTop: 13,
+    marginTop: 10,
     width: "80%",
   },
 });

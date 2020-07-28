@@ -1,5 +1,6 @@
 import React from "react";
 import { View, Image, Text, StyleSheet } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 import Colors from "../../constants/Colors";
 
@@ -13,29 +14,18 @@ const Sidebar = ({ avatar, count }) => {
       </View>
 
       <View style={styles.menu}>
-        <Image
-          style={styles.icon}
-          resizeMode="contain"
-          source={require("../../assets/icons/like.png")}
-        />
+        <Ionicons name="ios-thumbs-up" size={40} color={Colors.white} />
         <Text style={styles.count}>{count.like}</Text>
       </View>
 
       <View style={styles.menu}>
-        <Image
-          style={styles.icon}
-          resizeMode="contain"
-          source={require("../../assets/icons/comment.png")}
-        />
+        <Ionicons name="ios-chatbubbles" size={40} color={Colors.white} />
+
         <Text style={styles.count}>{count.comment}</Text>
       </View>
 
       <View style={styles.menu}>
-        <Image
-          style={styles.icon}
-          resizeMode="contain"
-          source={require("../../assets/icons/share.png")}
-        />
+        <Ionicons name="ios-redo" size={40} color={Colors.white} />
         <Text style={styles.count}>{count.share}</Text>
       </View>
 
@@ -52,7 +42,7 @@ const styles = StyleSheet.create({
   container: {
     width: 60,
     height: "100%",
-    paddingBottom: 65,
+    paddingBottom: 15,
     justifyContent: "flex-end",
   },
   menu: {
@@ -60,19 +50,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   user: {
-    width: 48,
-    height: 48,
+    width: 42,
+    height: 42,
     marginBottom: 12,
   },
   avatar: {
     width: "100%",
     height: "100%",
-    borderRadius: 48,
+    borderRadius: 42,
     borderWidth: 2,
     borderColor: Colors.white,
   },
   icon: {
     height: 40,
+    borderColor: Colors.primary,
   },
   count: {
     color: Colors.white,
@@ -82,8 +73,8 @@ const styles = StyleSheet.create({
   },
   soundBg: {
     backgroundColor: Colors.black,
-    width: 50,
-    height: 50,
+    width: 42,
+    height: 42,
     borderRadius: 50,
     justifyContent: "center",
     alignItems: "center",
