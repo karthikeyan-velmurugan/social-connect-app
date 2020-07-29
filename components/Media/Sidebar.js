@@ -14,19 +14,23 @@ const Sidebar = ({ avatar, count }) => {
       </View>
 
       <View style={styles.menu}>
-        <Ionicons name="ios-thumbs-up" size={40} color={Colors.white} />
+        <Ionicons name="md-thumbs-up" size={40} color={Colors.white} />
         <Text style={styles.count}>{count.like}</Text>
       </View>
 
       <View style={styles.menu}>
-        <Ionicons name="ios-chatbubbles" size={40} color={Colors.white} />
+        <Ionicons name="ios-text" size={40} color={Colors.white} />
 
         <Text style={styles.count}>{count.comment}</Text>
       </View>
 
       <View style={styles.menu}>
-        <Ionicons name="ios-redo" size={40} color={Colors.white} />
+        <Ionicons name="ios-share-alt" size={40} color={Colors.white} />
         <Text style={styles.count}>{count.share}</Text>
+      </View>
+
+      <View style={styles.menu}>
+        <Ionicons name="md-download" size={40} color={Colors.white} />
       </View>
 
       <View style={styles.menu}>
