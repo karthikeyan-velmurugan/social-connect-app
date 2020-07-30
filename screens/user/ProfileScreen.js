@@ -133,7 +133,7 @@ export const screenOptions = (navData) => {
         <Item
           title="Notifications"
           // iconName={Platform.OS === "android" ? "md-save" : "ios-save"}
-          iconName="md-more"
+          iconName="ios-cog"
           onPress={() => {
             //navData.navigation.toggleDrawer();
           }}
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   },
   scrollView: {
     flex: 1,
-    paddingTop: 20,
+    // paddingTop: 20,
     justifyContent: "space-between",
     backgroundColor: Colors.black,
   },

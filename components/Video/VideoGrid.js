@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import { Dimensions, View, StyleSheet } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import styled from "styled-components/native";
 import ViewPager from "@react-native-community/viewpager";
 
-import VideoPlayer from "../../components/Media/VideoPlayer";
-import Info from "../../components/Media/Info";
-import Sidebar from "../../components/Media/Sidebar";
+import VideoPlayer from "./VideoPlayer";
+import VideoInfo from "./VideoInfo";
+import Sidebar from "../Media/Sidebar";
 
 const VideoGrid = ({ videos }) => {
   const [selected, setSelected] = useState(0);
@@ -37,7 +36,7 @@ const VideoGrid = ({ videos }) => {
               ]}
             >
               <View style={styles.content}>
-                <Info user={item.user} />
+                <VideoInfo user={item.user} />
                 <Sidebar avatar={item.user.avatar} count={item.count} />
               </View>
             </LinearGradient>

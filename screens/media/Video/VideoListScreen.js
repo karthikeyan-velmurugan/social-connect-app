@@ -2,7 +2,7 @@ import React from "react";
 import { View, StatusBar, StyleSheet } from "react-native";
 
 import Header from "../../../components/Media/MediaHeader";
-import VideoGrid from "../../../components/Media/VideoGrid";
+import VideoGrid from "../../../components/Video/VideoGrid";
 import Dummy from "../../../data/dummy-data-media";
 
 const VideoListScreen = () => {

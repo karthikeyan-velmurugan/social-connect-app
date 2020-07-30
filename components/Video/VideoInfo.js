@@ -4,7 +4,7 @@ import { Feather } from "@expo/vector-icons";
 
 import Colors from "../../constants/Colors";
 
-const Info = ({ user }) => {
+const VideoInfo = ({ user }) => {
   return (
     <View style={styles.container}>
       <View style={styles.user}>
@@ -71,4 +71,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Info;
+export default VideoInfo;

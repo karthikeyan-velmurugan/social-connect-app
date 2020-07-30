@@ -1,12 +1,27 @@
 import React from "react";
-import { View, Text } from "react-native";
+import {
+  ScrollView,
+  View,
+  Text,
+  TextInput,
+  Button,
+  StyleSheet,
+} from "react-native";
+
+import Colors from "../../constants/Colors";
 
 const CaptureScreen = (props) => {
   return (
-    <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <Text>CaptureScreen</Text>
+    <View>
+      <Text>Capture Screen</Text>
     </View>
   );
 };
+
+CaptureScreen.navigationOptions = {
+  headerTitle: "Captute",
+};
+
+const styles = StyleSheet.create({});
 
 export default CaptureScreen;

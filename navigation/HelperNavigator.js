@@ -1,5 +1,12 @@
 import React from "react";
-import { Text, View, StyleSheet } from "react-native";
+import {
+  View,
+  Text,
+  StyleSheet,
+  Platform,
+  SafeAreaView,
+  ScrollView,
+} from "react-native";
 import { createStackNavigator } from "@react-navigation/stack";
 import {
   createDrawerNavigator,
@@ -7,6 +14,7 @@ import {
 } from "@react-navigation/drawer";
 import { createMaterialBottomTabNavigator } from "@react-navigation/material-bottom-tabs";
 import Ionicons from "react-native-vector-icons/Ionicons";
+import { useDispatch } from "react-redux";
 
 import Colors from "../constants/Colors";
 import MyPhotosScreen from "../screens/media/photo/MyPhotosScreen";
@@ -18,7 +26,11 @@ import ProfileScreen, {
   screenOptions as profileScreenOptions,
 } from "../screens/user/ProfileScreen";
 import SettingsScreen from "../screens/user/SettingsScreen";
-import HomeScreen from "../screens/HomeScreen";
+import HomeScreen, {
+  screenOptions as homeScreenOptions,
+} from "../screens/HomeScreen";
+
+import Capture from "../components/Capture";
 
 const defaultNavOptions = {
   headerStyle: {
@@ -31,6 +43,20 @@ const defaultNavOptions = {
     fontFamily: "kefa-regular",
   },
   headerTintColor: Colors.white,
+};
+
+const HomeStackNavigator = createStackNavigator();
+
+const HomeNavigator = () => {
+  return (
+    <HomeStackNavigator.Navigator screenOptions={defaultNavOptions}>
+      <HomeStackNavigator.Screen
+        name="Home"
+        component={HomeScreen}
+        options={homeScreenOptions}
+      />
+    </HomeStackNavigator.Navigator>
+  );
 };
 
 const ProfileStackNavigator = createStackNavigator();
@@ -52,7 +78,7 @@ const Tab = createMaterialBottomTabNavigator();
 const HelperNavigator = (props) => {
   return (
     <Tab.Navigator
-      style={{ fontFamily: "baloo-bold" }}
+      style={styles.bottomNavigator}
       screenOptions={({ route }) => ({
         tabBarIcon: ({ focused, color }) => {
           let iconName;
@@ -84,55 +110,108 @@ const HelperNavigator = (props) => {
       })}
       activeColor={Colors.primary}
       inactiveColor={Colors.white}
+      tabBarOptions={{}}
       // shifting={true}
       // labeled={false}
       barStyle={{
-        backgroundColor: Colors.black,
-        //backgroundColor: "transparent",
+        //backgroundColor: Colors.black,
+        labelStyle: { fontFamily: "baloo-bold" },
+        backgroundColor: "transparent",
       }}
+      //barLabel={{ style: { fontFamily: "baloo-bold" } }}
     >
-      <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Video" component={VideoListScreen} />
-      <Tab.Screen name="Capture" component={CaptureScreen} />
+      <Tab.Screen
+        name="Home"
+        component={HelperSideNavigator}
+        options={{
+          tabBarLabel: <Text style={styles.bottomTabText}>Home</Text>,
+        }}
+      />
+      <Tab.Screen
+        name="Video"
+        component={VideoListScreen}
+        options={{
+          tabBarLabel: <Text style={styles.bottomTabText}>Video</Text>,
+        }}
+      />
+      <Tab.Screen
+        name="Capture"
+        component={Capture}
+        options={{
+          tabBarLabel: <Text style={styles.bottomTabText}>Capture</Text>,
+        }}
+      />
       <Tab.Screen
         name="Photo"
         component={PhotoListScreen}
         options={{
+          tabBarLabel: <Text style={styles.bottomTabText}>Photo</Text>,
           tabBarBadge: 15,
         }}
       />
-      <Tab.Screen name="Profile" component={ProfileNavigator} />
+      <Tab.Screen
+        name="Profile"
+        component={ProfileNavigator}
+        options={{
+          tabBarLabel: <Text style={styles.bottomTabText}>Profile</Text>,
+        }}
+      />
     </Tab.Navigator>
   );
 };
 
-/*const HelperDrawerNavigator = createDrawerNavigator();
+const HelperDrawerNavigator = createDrawerNavigator();
 
-export const ProfileMainNavigator = () => {
-  const dispatch = useDispatch();
+export const HelperSideNavigator = () => {
+  // const dispatch = useDispatch();
   return (
     <HelperDrawerNavigator.Navigator
       drawerContent={(props) => {
-        return;
+        return (
+          <ScrollView contentContainerStyle={styles.scrollView}>
+            <SafeAreaView forceInset={{ top: "always", horizondal: "never" }}>
+              <View style={{ marginTop: 50 }}></View>
+              <DrawerItemList {...props} />
+            </SafeAreaView>
+          </ScrollView>
+        );
       }}
-      drawerContentOptions={{ activeTintColor: Colors.white }}
+      drawerContentOptions={{
+        activeTintColor: Colors.primary,
+        inactiveTintColor: Colors.white,
+        labelStyle: { fontFamily: "baloo-bold", fontSize: 15 },
+      }}
+      drawerStyle={styles.drawer}
     >
       <HelperDrawerNavigator.Screen
-        name="Dashborad"
-        component={ProfileNavigator}
-        options={{
-          drawerIcon: (drawerConfig) => (
+        name="Language"
+        component={HomeNavigator}
+        /*  options={{
+          drawerIcon: () => (
             <Ionicons
               name={Platform.OS === "android" ? "md-home" : "ios-home"}
               size={23}
-              color={drawerConfig.tintColor}
+              color={Colors.primary}
             />
           ),
-        }}
+        }}*/
+      />
+      <HelperDrawerNavigator.Screen
+        name="Theme"
+        component={HomeNavigator}
+        /* options={{
+          drawerIcon: () => (
+            <Ionicons
+              name={Platform.OS === "android" ? "md-home" : "ios-home"}
+              size={23}
+              color={Colors.primary}
+            />
+          ),
+        }}*/
       />
     </HelperDrawerNavigator.Navigator>
   );
-};*/
+};
 
 const styles = StyleSheet.create({
   menu: {
@@ -143,6 +222,16 @@ const styles = StyleSheet.create({
   icon: {
     width: "100%",
     paddingBottom: 60,
+  },
+  bottomNavigator: {
+    fontFamily: "baloo-bold",
+    backgroundColor: Colors.black,
+  },
+  bottomTabText: {
+    fontFamily: "baloo-bold",
+  },
+  drawer: {
+    backgroundColor: Colors.black,
   },
 });
 
