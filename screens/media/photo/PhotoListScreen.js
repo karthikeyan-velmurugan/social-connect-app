@@ -3,7 +3,7 @@ import { View, StatusBar, StyleSheet } from "react-native";
 
 import Header from "../../../components/Media/MediaHeader";
 import PhotoGrid from "../../../components/Photo/PhotoGrid";
-import Dummy from "../../../data/dummy-data-media";
+import Dummy from "../../../data/dummy-data-photo";
 
 const PhotoListScreen = () => {
   return (
