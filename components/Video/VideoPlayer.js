@@ -9,7 +9,7 @@ const VideoPlayer = ({ video, poster, isPlay }) => {
       volume={0.1}
       isMuted={false}
       shouldPlay
-      isLooping
+      // isLooping
       useNativeControls={false}
       posterSource={poster}
       source={video}
