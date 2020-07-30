@@ -1,5 +1,6 @@
 import React, { useReducer, useEffect } from "react";
 import { View, Text, TextInput, StyleSheet } from "react-native";
+import Colors from "../../constants/Colors";
 
 const INPUT_CHANGE = "INPUT_CHANGE";
 const INPUT_BLUR = "INPUT_BLUR";
@@ -87,14 +88,17 @@ const styles = StyleSheet.create({
     paddingLeft: 20,
   },
   label: {
-    // fontFamily: "open-sans-bold",
-    marginVertical: 8,
+    fontFamily: "baloo-bold",
+    color: Colors.primary,
+    fontSize: 15,
   },
   input: {
     paddingHorizontal: 2,
-    paddingVertical: 5,
+    paddingVertical: 1,
     borderBottomColor: "#ccc",
     borderBottomWidth: 1,
+    marginHorizontal: 1,
+    marginBottom: 10,
   },
   errorContainer: {
     marginVertical: 5,

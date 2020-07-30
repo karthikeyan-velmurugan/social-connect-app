@@ -7,6 +7,7 @@ import {
   SafeAreaView,
   ScrollView,
 } from "react-native";
+import { Button } from "react-native-elements";
 import { createStackNavigator } from "@react-navigation/stack";
 import {
   createDrawerNavigator,
@@ -339,6 +340,14 @@ export const AccountMainNavigator = () => {
               <View style={{ marginTop: 50 }}></View>
               <DrawerItemList {...props} />
             </SafeAreaView>
+            <View style={styles.buttonContainer}>
+              <Button
+                title="Logout"
+                onPress={() => {}}
+                buttonStyle={styles.captureButton}
+                titleStyle={styles.captureButton}
+              />
+            </View>
           </ScrollView>
         );
       }}
@@ -429,6 +438,19 @@ const styles = StyleSheet.create({
   },
   drawer: {
     backgroundColor: Colors.black,
+  },
+  scrollView: {
+    flex: 1,
+    //paddingTop: 20,
+    justifyContent: "space-between",
+  },
+  buttonContainer: {
+    alignItems: "center",
+  },
+  captureButton: {
+    backgroundColor: Colors.black,
+    fontFamily: "baloo-bold",
+    color: Colors.primary,
   },
 });
 
