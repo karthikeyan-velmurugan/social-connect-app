@@ -13,24 +13,50 @@ import {
   DrawerItemList,
 } from "@react-navigation/drawer";
 import { createMaterialBottomTabNavigator } from "@react-navigation/material-bottom-tabs";
-import Ionicons from "react-native-vector-icons/Ionicons";
+import {
+  Ionicons,
+  Entypo,
+  FontAwesome,
+  FontAwesome5,
+  MaterialIcons,
+} from "@expo/vector-icons";
+
 import { useDispatch } from "react-redux";
 
 import Colors from "../constants/Colors";
-import MyPhotosScreen from "../screens/media/photo/MyPhotosScreen";
-import PhotoListScreen from "../screens/media/photo/PhotoListScreen";
-import MyVideoScreen from "../screens/media/Video/MyVideosScreen";
-import VideoListScreen from "../screens/media/Video/VideoListScreen";
-import CaptureScreen from "../screens/media/CaptureScreen";
-import ProfileScreen, {
-  screenOptions as profileScreenOptions,
-} from "../screens/user/ProfileScreen";
-import SettingsScreen from "../screens/user/SettingsScreen";
+
 import HomeScreen, {
   screenOptions as homeScreenOptions,
 } from "../screens/HomeScreen";
+import LanguageScreen, {
+  screenOptions as languageScreenOptions,
+} from "../screens/user/LanguageScreen";
+import ThemeScreen, {
+  screenOptions as themeScreenOptions,
+} from "../screens/user/ThemeScreen";
 
+import VideoListScreen from "../screens/media/Video/VideoListScreen";
 import Capture from "../components/Capture";
+import PhotoListScreen from "../screens/media/photo/PhotoListScreen";
+
+import MyPhotosScreen from "../screens/media/photo/MyPhotosScreen";
+import MyVideoScreen from "../screens/media/Video/MyVideosScreen";
+
+import AccountScreen, {
+  screenOptions as accountScreenOptions,
+} from "../screens/user/AccountScreen";
+import AboutScreen, {
+  screenOptions as aboutScreenOptions,
+} from "../screens/user/AboutScreen";
+import NotificationsSettingScreen, {
+  screenOptions as notificationScreenOptions,
+} from "../screens/user/NotificationsSettingScreen";
+import PrivacySettingScreen, {
+  screenOptions as privacyScreenOptions,
+} from "../screens/user/PrivacySettingScreen";
+import ProfileSettingScreen, {
+  screenOptions as profileSettingScreenOptions,
+} from "../screens/user/ProfileSettingScreen";
 
 const defaultNavOptions = {
   headerStyle: {
@@ -43,34 +69,6 @@ const defaultNavOptions = {
     fontFamily: "kefa-regular",
   },
   headerTintColor: Colors.white,
-};
-
-const HomeStackNavigator = createStackNavigator();
-
-const HomeNavigator = () => {
-  return (
-    <HomeStackNavigator.Navigator screenOptions={defaultNavOptions}>
-      <HomeStackNavigator.Screen
-        name="Home"
-        component={HomeScreen}
-        options={homeScreenOptions}
-      />
-    </HomeStackNavigator.Navigator>
-  );
-};
-
-const ProfileStackNavigator = createStackNavigator();
-
-const ProfileNavigator = () => {
-  return (
-    <ProfileStackNavigator.Navigator screenOptions={defaultNavOptions}>
-      <ProfileStackNavigator.Screen
-        name="Profile"
-        component={ProfileScreen}
-        options={profileScreenOptions}
-      />
-    </ProfileStackNavigator.Navigator>
-  );
 };
 
 const Tab = createMaterialBottomTabNavigator();
@@ -94,7 +92,7 @@ const HelperNavigator = (props) => {
             size = 30;
           } else if (route.name === "Photo") {
             iconName = focused ? "ios-camera" : "ios-camera";
-          } else if (route.name === "Profile") {
+          } else if (route.name === "Account") {
             iconName = focused ? "ios-contact" : "ios-contact";
           }
 
@@ -122,7 +120,7 @@ const HelperNavigator = (props) => {
     >
       <Tab.Screen
         name="Home"
-        component={HelperSideNavigator}
+        component={HomePageNavigator}
         options={{
           tabBarLabel: <Text style={styles.bottomTabText}>Home</Text>,
         }}
@@ -150,22 +148,64 @@ const HelperNavigator = (props) => {
         }}
       />
       <Tab.Screen
-        name="Profile"
-        component={ProfileNavigator}
+        name="Account"
+        component={AccountMainNavigator}
         options={{
-          tabBarLabel: <Text style={styles.bottomTabText}>Profile</Text>,
+          tabBarLabel: <Text style={styles.bottomTabText}>Account</Text>,
         }}
       />
     </Tab.Navigator>
   );
 };
 
-const HelperDrawerNavigator = createDrawerNavigator();
+const HomeStackNavigator = createStackNavigator();
 
-export const HelperSideNavigator = () => {
+const HomeNavigator = () => {
+  return (
+    <HomeStackNavigator.Navigator screenOptions={defaultNavOptions}>
+      <HomeStackNavigator.Screen
+        name="Home"
+        component={HomeScreen}
+        options={homeScreenOptions}
+      />
+    </HomeStackNavigator.Navigator>
+  );
+};
+
+const LanguageStackNavigator = createStackNavigator();
+
+const LanguageNavigator = () => {
+  return (
+    <LanguageStackNavigator.Navigator screenOptions={defaultNavOptions}>
+      <LanguageStackNavigator.Screen
+        name="Language"
+        component={LanguageScreen}
+        options={languageScreenOptions}
+      />
+    </LanguageStackNavigator.Navigator>
+  );
+};
+
+const ThemeStackNavigator = createStackNavigator();
+
+const ThemeNavigator = () => {
+  return (
+    <ThemeStackNavigator.Navigator screenOptions={defaultNavOptions}>
+      <ThemeStackNavigator.Screen
+        name="Theme"
+        component={ThemeScreen}
+        options={themeScreenOptions}
+      />
+    </ThemeStackNavigator.Navigator>
+  );
+};
+
+const HomeDrawerNavigator = createDrawerNavigator();
+
+export const HomePageNavigator = () => {
   // const dispatch = useDispatch();
   return (
-    <HelperDrawerNavigator.Navigator
+    <HomeDrawerNavigator.Navigator
       drawerContent={(props) => {
         return (
           <ScrollView contentContainerStyle={styles.scrollView}>
@@ -183,33 +223,190 @@ export const HelperSideNavigator = () => {
       }}
       drawerStyle={styles.drawer}
     >
-      <HelperDrawerNavigator.Screen
+      <HomeDrawerNavigator.Screen
+        name="Dashboard"
+        component={HomeNavigator}
+        options={{
+          drawerIcon: () => (
+            <Ionicons name="ios-keypad" size={23} color={Colors.primary} />
+          ),
+        }}
+      />
+      <HomeDrawerNavigator.Screen
         name="Language"
-        component={HomeNavigator}
-        /*  options={{
+        component={LanguageNavigator}
+        options={{
           drawerIcon: () => (
-            <Ionicons
-              name={Platform.OS === "android" ? "md-home" : "ios-home"}
-              size={23}
-              color={Colors.primary}
-            />
+            <Ionicons name="ios-globe" size={23} color={Colors.primary} />
           ),
-        }}*/
+        }}
       />
-      <HelperDrawerNavigator.Screen
+      <HomeDrawerNavigator.Screen
         name="Theme"
-        component={HomeNavigator}
-        /* options={{
+        component={ThemeNavigator}
+        options={{
           drawerIcon: () => (
-            <Ionicons
-              name={Platform.OS === "android" ? "md-home" : "ios-home"}
+            <FontAwesome name="paint-brush" size={23} color={Colors.primary} />
+          ),
+        }}
+      />
+    </HomeDrawerNavigator.Navigator>
+  );
+};
+
+// Account Tab Navigations
+
+const AccountStackNavigator = createStackNavigator();
+
+const AccountNavigator = () => {
+  return (
+    <AccountStackNavigator.Navigator screenOptions={defaultNavOptions}>
+      <AccountStackNavigator.Screen
+        name="Account"
+        component={AccountScreen}
+        options={accountScreenOptions}
+      />
+    </AccountStackNavigator.Navigator>
+  );
+};
+
+const AboutStackNavigator = createStackNavigator();
+
+const AboutNavigator = () => {
+  return (
+    <AboutStackNavigator.Navigator screenOptions={defaultNavOptions}>
+      <AboutStackNavigator.Screen
+        name="About"
+        component={AboutScreen}
+        options={aboutScreenOptions}
+      />
+    </AboutStackNavigator.Navigator>
+  );
+};
+
+const NotificationsStackNavigator = createStackNavigator();
+
+const NotificationsNavigator = () => {
+  return (
+    <NotificationsStackNavigator.Navigator screenOptions={defaultNavOptions}>
+      <NotificationsStackNavigator.Screen
+        name="Notifications"
+        component={NotificationsSettingScreen}
+        options={notificationScreenOptions}
+      />
+    </NotificationsStackNavigator.Navigator>
+  );
+};
+
+const PrivacyStackNavigator = createStackNavigator();
+
+const PrivacyNavigator = () => {
+  return (
+    <PrivacyStackNavigator.Navigator screenOptions={defaultNavOptions}>
+      <PrivacyStackNavigator.Screen
+        name="Privacy"
+        component={PrivacySettingScreen}
+        options={privacyScreenOptions}
+      />
+    </PrivacyStackNavigator.Navigator>
+  );
+};
+
+const ProfileStackNavigator = createStackNavigator();
+
+const ProfileSettingNavigator = () => {
+  return (
+    <ProfileStackNavigator.Navigator screenOptions={defaultNavOptions}>
+      <ProfileStackNavigator.Screen
+        name="Profile"
+        component={ProfileSettingScreen}
+        options={profileSettingScreenOptions}
+      />
+    </ProfileStackNavigator.Navigator>
+  );
+};
+
+const AccountDrawerNavigator = createDrawerNavigator();
+
+export const AccountMainNavigator = () => {
+  // const dispatch = useDispatch();
+  return (
+    <AccountDrawerNavigator.Navigator
+      drawerContent={(props) => {
+        return (
+          <ScrollView contentContainerStyle={styles.scrollView}>
+            <SafeAreaView forceInset={{ top: "always", horizondal: "never" }}>
+              <View style={{ marginTop: 50 }}></View>
+              <DrawerItemList {...props} />
+            </SafeAreaView>
+          </ScrollView>
+        );
+      }}
+      drawerContentOptions={{
+        activeTintColor: Colors.primary,
+        inactiveTintColor: Colors.white,
+        labelStyle: { fontFamily: "baloo-bold", fontSize: 15 },
+      }}
+      drawerStyle={styles.drawer}
+      drawerPosition={"right"}
+    >
+      <AccountDrawerNavigator.Screen
+        name="Account"
+        component={AccountNavigator}
+        options={{
+          drawerIcon: () => (
+            <Ionicons name="ios-keypad" size={23} color={Colors.primary} />
+          ),
+        }}
+      />
+      <AccountDrawerNavigator.Screen
+        name="Profile"
+        component={ProfileSettingNavigator}
+        options={{
+          drawerIcon: () => (
+            /* <Ionicons name="ios-person" size={23} color={Colors.primary} />*/
+            <FontAwesome name="user" size={23} color={Colors.primary} />
+          ),
+        }}
+      />
+      <AccountDrawerNavigator.Screen
+        name="Privacy"
+        component={PrivacyNavigator}
+        options={{
+          drawerIcon: () => (
+            <MaterialIcons name="security" size={23} color={Colors.primary} />
+            /*  <Ionicons name="ios-lock" size={23} color={Colors.primary} />*/
+          ),
+        }}
+      />
+      <AccountDrawerNavigator.Screen
+        name="Notifications"
+        component={NotificationsNavigator}
+        options={{
+          drawerIcon: () => (
+            <MaterialIcons
+              name="notifications-active"
               size={23}
               color={Colors.primary}
             />
+            /* <Ionicons
+              name="md-notifications"
+              size={23}
+              color={Colors.primary}
+            />*/
           ),
-        }}*/
+        }}
       />
-    </HelperDrawerNavigator.Navigator>
+      <AccountDrawerNavigator.Screen
+        name="About"
+        component={AboutNavigator}
+        options={{
+          drawerIcon: () => (
+            <Entypo name="info-with-circle" size={23} color={Colors.primary} />
+          ),
+        }}
+      />
+    </AccountDrawerNavigator.Navigator>
   );
 };
 

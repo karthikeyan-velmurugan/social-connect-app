@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Image, Text, StyleSheet } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons, FontAwesome } from "@expo/vector-icons";
 
 import Colors from "../../constants/Colors";
 
@@ -14,13 +14,12 @@ const Sidebar = ({ avatar, count }) => {
       </View>
 
       <View style={styles.menu}>
-        <Ionicons name="md-thumbs-up" size={40} color={Colors.white} />
+        <FontAwesome name="thumbs-up" size={40} color={Colors.white} />
         <Text style={styles.count}>{count.like}</Text>
       </View>
 
       <View style={styles.menu}>
-        <Ionicons name="ios-text" size={40} color={Colors.white} />
-
+        <FontAwesome name="commenting" size={40} color={Colors.white} />
         <Text style={styles.count}>{count.comment}</Text>
       </View>
 

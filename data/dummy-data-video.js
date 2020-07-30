@@ -1,8 +1,8 @@
-const DUMMY_VALUES = [
+const DUMMY_VALUES_VIDEO = [
   {
     id: 0,
     video: require("../assets/videos/Video_1.mp4"),
-    poster: require("../assets/poster/01.jpg"),
+    poster: require("../assets/videos/01.jpg"),
     user: {
       username: "username1",
       description:
@@ -19,7 +19,7 @@ const DUMMY_VALUES = [
   {
     id: 1,
     video: require("../assets/videos/Video_2.mp4"),
-    poster: require("../assets/poster/02.jpg"),
+    poster: require("../assets/videos/02.jpg"),
     user: {
       username: "username2",
       description:
@@ -35,4 +35,4 @@ const DUMMY_VALUES = [
   },
 ];
 
-export default DUMMY_VALUES;
+export default DUMMY_VALUES_VIDEO;

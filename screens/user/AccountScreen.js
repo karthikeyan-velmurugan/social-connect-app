@@ -16,7 +16,7 @@ import Colors from "../../constants/Colors";
 
 const Separator = () => <View style={styles.separator} />;
 
-const ProfileScreen = (props) => {
+const AccountScreen = (props) => {
   return (
     /* (
    <ScrollView>
@@ -131,11 +131,11 @@ export const screenOptions = (navData) => {
     headerRight: () => (
       <HeaderButtons HeaderButtonComponent={HeaderButton}>
         <Item
-          title="Notifications"
+          title="Settings"
           // iconName={Platform.OS === "android" ? "md-save" : "ios-save"}
           iconName="ios-cog"
           onPress={() => {
-            //navData.navigation.toggleDrawer();
+            navData.navigation.toggleDrawer();
           }}
         />
       </HeaderButtons>
@@ -215,4 +215,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ProfileScreen;
+export default AccountScreen;

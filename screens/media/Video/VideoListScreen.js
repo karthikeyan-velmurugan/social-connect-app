@@ -3,7 +3,7 @@ import { View, StatusBar, StyleSheet } from "react-native";
 
 import Header from "../../../components/Media/MediaHeader";
 import VideoGrid from "../../../components/Video/VideoGrid";
-import Dummy from "../../../data/dummy-data-media";
+import Dummy from "../../../data/dummy-data-video";
 
 const VideoListScreen = () => {
   return (
